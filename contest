@@ -1,0 +1,13 @@
+def count(a, l, h):
+    result = []
+    for left, right in zip(l, h):
+        c = 0
+        for value in a:
+            if left <= value <= right:
+                c += 1
+        result.append(c)
+    return result
+a = [1, 2, 2, 3, 4]
+l = [0, 2]
+h = [2, 4]
+print(count(a, l, h))

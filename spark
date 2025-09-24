@@ -1,0 +1,27 @@
+def maximum(v, c):
+    a = 0
+    b = 0
+    p = 0
+    s = 0
+
+    for i in c:
+        a += i
+        b = max(b, i)
+
+        if a <= v:
+            p += 1
+        else:
+            if not s:
+                a -= b   
+                s = True
+                if a <= v:
+                    p += 1
+                break
+            else:
+                break
+
+    return p
+
+v = 14
+c = [2, 4, 1, 8, 6]
+print(maximum(v, c))  
